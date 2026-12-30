@@ -14,4 +14,4 @@ Trình tự dựa trên Kadota & Tamai (2004), Shiki và cộng sự (2010, kho�
 
 ## Kiểm tra
 
-`tests/page.js`, `tests/phrases.js` và `tests/path.js` dùng YouTube, micro và nhận dạng giọng nói giả.
+`tests/page.js`, `tests/phrases.js`, `tests/path.js` và `tests/gaps.js` dùng YouTube, micro và nhận dạng giọng nói giả.
