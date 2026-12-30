@@ -5,3 +5,13 @@ Trang luyện shadowing tiếng Anh với video YouTube. Dán link và lời tho
 Thư viện, bản ghi âm và điểm chỉ nằm trong trình duyệt của người dùng. Để chấm điểm, trang dùng tính năng nhận dạng giọng nói của trình duyệt; tính năng này có thể gửi giọng nói tới nhà cung cấp trình duyệt.
 
 Sửa file trong `src/`, rồi chạy `python3 build.py` để tạo lại `index.html`.
+
+## Cách luyện
+
+Mỗi đoạn dài 3 đến 5 câu và đi qua 5 bước: nghe hiểu, nói thầm, nói theo khi còn chữ, sửa câu khó, nói đuổi khi che chữ. Cụm đã lưu được ôn ngắt quãng sau 1, 3, 7, 16 và 35 ngày.
+
+Trình tự dựa trên Kadota & Tamai (2004), Shiki và cộng sự (2010, khoảng 5 lượt thì chững lại) và bài tổng quan của Hamada (2018, https://doi.org/10.1177/0033688218771380).
+
+## Kiểm tra
+
+`tests/page.js`, `tests/phrases.js` và `tests/path.js` dùng YouTube, micro và nhận dạng giọng nói giả.
