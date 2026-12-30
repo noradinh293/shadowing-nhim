@@ -42,16 +42,16 @@ async function segCompare() { if (mode === 'cmp') { halt(); return segPaint() } 
 /* tô câu đang phát */
 function segMark(t) { if (way !== 'seg' || !cur) return; let n = -1; for (let k = seg.a; k <= seg.b; k++) if (t >= cur.s[k].a - .1) n = k; document.querySelectorAll('.sl').forEach(e => e.classList.toggle('now-on', +e.dataset.n === n && !!mode + !!mr > 0)) }
 function segPaint() { const e = $('now'); if (!e || !cur || way !== 'seg') return; ++phase; rows(); const g = seg, s = g.step, l = parts(cur), on = mr || g.ear, hold = segBusy(), r = s === 3 ? g.r3 : s === 5 ? g.r5 : null, n = i, blind = segBlind(), f = document.activeElement?.closest?.('#now') && document.activeElement.dataset.a, last = g.k + 1 >= l.length;
-  const words = (k, off, w) => cur.s[k].t.split(' ').map((x, q) => `<button class="w${w && !w[off + q]?.[1] ? ' no' : ''}${sel && i === k && q >= sel.a && q <= sel.b ? ' sel' : ''}${cur.p.some(p => p.n === k && q >= p.a && q <= p.b) ? ' kept' : ''}" data-a="w" data-n="${k}" data-k="${q}">${esc(x)}</button>`).join(' ');
+  const words = (k, off, w) => lineW(k).map((x, q) => wbtn(k, q, x, w && !w[off + q]?.[1])).join(' ');
   let off = 0; const all = () => cur.s.slice(g.a, g.b + 1).map((x, q) => { const h = `<span class="sl" data-n="${g.a + q}">${words(g.a + q, off, on ? null : r?.words)}</span>`; off += x.t.split(' ').length; return h }).join(' ');
   const tell = [,
-    g.seen ? 'Đọc lại cho hiểu hết. Bấm từ đầu rồi từ cuối của một cụm để lưu.' : 'Nghe cả đoạn một lượt, đoán ý chính. Chữ hiện ra sau khi nghe xong.',
+    g.seen ? 'Đọc lại cho hiểu hết. ' + PICKTIP : 'Nghe cả đoạn một lượt, đoán ý chính. Chữ hiện ra sau khi nghe xong.',
     'Video chạy chậm, bạn nói thầm theo sát phía sau. Chú ý nhịp và chỗ nhấn.',
     'Đeo tai nghe, nói to theo video, chậm hơn người nói một chút.',
     g.fix.length ? `Câu khó ${g.f + 1} trên ${g.fix.length}. Nghe, rồi nói lại.` : 'Chưa có câu nào cần sửa. Bạn sang bước 5 nhé.',
     g.r5 ? '' : 'Đeo tai nghe, nói đuổi theo video mà không nhìn chữ.'][s];
   const body = s === 4 ? g.fix.length ? `<p class="t" lang="en">${words(n, 0, g.fr?.words)}</p>` : '' : blind ? `<p class="t soft veil">${g.b - g.a + 1} câu, khoảng ${Math.round(cur.s[g.b].b - cur.s[g.a].a)} giây</p>` : `<p class="t pass" lang="en">${all()}</p>`;
-  const pick = sel && !blind ? `<form class="pick" id="pick"><b lang="en">${esc(cutW(cur.s[i].t.split(' '), sel.a, sel.b))}</b><input id="mean" autocomplete="off" aria-label="Nghĩa của cụm" placeholder="Nghĩa (nên ghi)" value="${esc(meaning)}"><button>Lưu cụm</button><button type="button" class="link" data-a="unsel">Thôi</button></form>` : '';
+  const pick = blind ? '' : pickBox(true);
   const can = s === 1 ? g.seen : s === 4 ? !g.fix.length || g.ran : g.ran, up = s === 5 && r?.words && g.r3?.words ? r.score - g.r3.score : null;
   const res = marking ? '<div class="res"><p>Đang chấm…</p></div>' : g.why ? `<p class="soft say">${g.why}</p>` : s === 4 && g.fr ? `<p class="say" role="status"><b>${g.fr.ok ? 'Được rồi.' : 'Còn thiếu từ tô hồng. Nghe và nói lại nhé.'}</b></p>` : !r || on ? '' : r.none ? `<p class="soft say">${r.none === 'nosr' ? 'Trình duyệt này không chấm điểm được. Bạn nghe lại giọng mình để so nhé.' : (NOEAR[r.none] || 'Chưa chấm được lượt này.') + ' Bản ghi âm vẫn được giữ.'}</p>`
     : `<div class="res" role="status"><b class="n">${r.score}</b><p>${up == null ? 'Máy nghe đúng ' + r.words.filter(w => w[1]).length + ' trên ' + r.words.length + ' từ.' : up > 0 ? `Tăng ${up} điểm so với lúc nhìn chữ.` : up === 0 ? 'Bằng điểm lúc nhìn chữ, dù đã che chữ.' : `Kém lúc nhìn chữ ${-up} điểm. Che chữ khó hơn nên vậy là thường.`}</p>${s === 5 ? '<p class="soft">Sau khoảng 5 lượt, nói thêm ít tác dụng. Bạn sang đoạn mới nhé.</p>' : ''}</div>`;

@@ -15,3 +15,7 @@ Trình tự dựa trên Kadota & Tamai (2004), Shiki và cộng sự (2010, kho�
 ## Kiểm tra
 
 `tests/page.js`, `tests/phrases.js`, `tests/path.js` và `tests/gaps.js` dùng YouTube, micro và nhận dạng giọng nói giả.
+
+## Dịch và ghi chú
+
+Khi người dùng chọn chữ, phần chữ đó và câu chứa nó được gửi tới MyMemory để dịch; từ khó được tra ở dictionaryapi.dev. Khi MyMemory hết lượt trong ngày, trang dùng bộ dịch có sẵn của Chrome nếu có. Ghi chú chỉ lưu trong trình duyệt. `tests/notes.js` kiểm tra phần này với máy chủ dịch giả.
