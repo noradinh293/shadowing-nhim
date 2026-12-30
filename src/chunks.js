@@ -24,4 +24,4 @@ let ckOn = true; try { ckOn = localStorage.getItem('sn-ck') !== '0' } catch {}
 const ckMemo = new Map(), chunksOf = t => { if (!ckMemo.has(t)) ckMemo.set(t, chunks(t)); return ckMemo.get(t) };
 /* bọc các từ (đã thành HTML) theo cụm để gạch chung một vạch */
 const ckWrap = (n, html, on = ckOn) => on ? chunksOf(cur.s[n].t).map(([a, b]) => `<span class="ck">${html.slice(a, b + 1).join(' ')}</span>`).join(' ') : html.join(' ');
-const ckBtn = () => `<button type="button" class="link" data-a="ck" aria-pressed="${ckOn}">${ckOn ? 'Bỏ vạch nối cụm' : 'Hiện vạch nối cụm'}</button>`;
+const ckBtn = () => `<button type="button" class="link" data-a="ck" aria-pressed="${ckOn}">Chunks</button>`;

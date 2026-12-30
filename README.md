@@ -1,4 +1,4 @@
-# Shadowing Nhím
+# Shadowing
 
 Trang luyện shadowing tiếng Anh với video YouTube. Dán link và lời thoại, bấm từng câu để nghe, ghi âm, so sánh và xem điểm.
 
@@ -23,3 +23,7 @@ Khi người dùng chọn chữ, phần chữ đó và câu chứa nó được 
 ## Cả video và gạch nối cụm
 
 Cách luyện "Cả video" cho nói song song từ đầu tới cuối qua ba vòng: đủ chữ, còn chữ đầu mỗi cụm, che hết chữ. `src/chunks.js` chia câu thành cụm bằng quy tắc nên đôi khi chia lệch. `tests/whole.js` kiểm tra phần này.
+
+## Giao diện
+
+Nhãn dùng tiếng Anh ngắn, tiếng Việt chỉ dành cho phần nghĩa. Lộ trình chính là Passages (Listen, Whisper, Shadow, Fix, Blind) rồi Full video (Script, Cues, Blind); Sentence, Dictation và Fill in là bài luyện thêm.
