@@ -1,0 +1,18 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');const http=require('http'),fs=require('fs');
+const s=http.createServer((q,r)=>{r.setHeader('Content-Type','text/html; charset=utf-8');r.end(fs.readFileSync(__dirname+'/../index.html'))}).listen(9950);
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',proxy:{server:'http://127.0.0.1:1',bypass:'localhost'},args:['--no-sandbox','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
+const c=await b.newContext({viewport:{width:1280,height:760},permissions:['microphone'],acceptDownloads:true}),p=await c.newPage();p.setDefaultTimeout(4000);p.on('pageerror',e=>console.log('ERR',e.message));
+await c.addInitScript(()=>{window.SAY="but when someone say hi you freeze";window.SpeechRecognition=window.webkitSpeechRecognition=class{start(){this.t=setTimeout(()=>this.onresult?.({results:[Object.assign([{transcript:SAY}],{isFinal:true})]}),300)}stop(){setTimeout(()=>this.onend?.(),200)}abort(){}}});
+await c.route('https://www.youtube.com/oembed**',r=>{const u=decodeURIComponent(r.request().url());const h={'access-control-allow-origin':'*'};u.includes('noembed')?r.fulfill({status:401,headers:h,body:'x'}):u.includes('missing')?r.fulfill({status:404,headers:h,body:'x'}):r.fulfill({headers:h,contentType:'application/json',body:'{"title":"How to <b>talk"}'})});
+await c.route('https://www.youtube.com/iframe_api',r=>r.fulfill({contentType:'text/javascript',body:`window.LOG=[];window.YT={Player:class{constructor(d,o){this.t=0;this.on=0;d.style.background='#345';setInterval(()=>{if(this.on)this.t+=.3},50);setTimeout(()=>o.videoId.startsWith('late')?o.events.onError({data:150}):o.events.onReady(),200)}seekTo(t){this.t=t;LOG.push('seek '+t)}playVideo(){this.on=1}pauseVideo(){if(this.on)LOG.push('pause '+this.t.toFixed(1));this.on=0}getCurrentTime(){return this.t}getPlayerState(){return this.on?1:5}}};setTimeout(()=>onYouTubeIframeAPIReady(),20)`}));
+const T="0:01\nso here's the thing, you already know\n0:03\nthe grammar. But when someone says hi you\n0:07\nend up freezing. Let me show you what works.\n0:12\nTake a breath and figure it out. You will be fine.\n0:17\nThe next part is about small talk. People ask how you are.\n0:23\nJust say something short and ask them back. That is it.";
+const one=async q=>(await p.innerText(q)).replace(/\s*\n+\s*/g,' | '),W=n=>p.waitForTimeout(n),L=()=>p.evaluate(()=>JSON.parse(localStorage['sn-v-goodvideo01'])),shot=n=>p.screenshot({path:`/tmp/t/w${n}.png`}),full=()=>p.evaluate(()=>segText()),hear=x=>p.evaluate(v=>{SAY=v},x),en=()=>p.isEnabled('[data-a=snext]');
+
+// trình phát phải là một, không bị dựng lại hay mất khi đổi cách luyện
+await p.goto('http://localhost:9950/');if(!await p.locator('.addbox[open]').count())await p.click('.addbox>summary');await p.fill('#link','https://youtu.be/goodvideo01');await p.fill('#text',T);await p.click('#addb');await W(500);
+await p.evaluate(()=>{$('screen').firstChild.id='giu'});const same=n=>p.evaluate(n=>[n,way,!!$('screen').querySelector('#giu'),!!player,document.querySelector('.study').className].join(' '),n);
+console.log(await same('đầu'));
+await p.evaluate(()=>{const l=parts(cur);l.forEach(([a])=>cur.sg[a]={a:90,z:90});segAt(l.length-1);seg.step=5;seg.done=true;seg.seen=true;seg.r5={score:90,words:[]};segNext()});await W(150);console.log(await same('hết đoạn'));
+await p.evaluate(()=>{all.res={a:0,b:2,score:40,words:{0:[0,0,0],1:[1,1,1],2:[0,0,0]}};allFix()});await W(300);console.log(await same('sửa câu'));
+for(const w of ['type','gap','all','seg']){await p.click('[data-w='+w+']');await W(100);console.log(await same(w))}
+await b.close();s.close()})().catch(e=>{console.log('ERR',String(e).slice(0,500));process.exit(1)})

@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Shadowing</title>
+<link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Pacifico&display=swap">
 <style>
 :root{--ink:#2b1a55;--soft:#5a4a80;--dark:#452c86;--main:#5b3fa6;--deep:#452c86;--tint:#f4eefd;--edge:#e2d4f5;--cream:#fffbd0;--page:#fbf8ff;--lilac:#c9b3ee;--blue:#dfe8ff;--blue-t:#2f479f;--ok:#1d7f50;--ok-b:#dcf1e6;--rec:#c0337f;--bad:#b0184f;--bad-b:#fde7f0;--mark:#fff1b8;--r:16px;--head:"Pacifico",cursive;--rim:2px 2px 0 var(--cream),-2px 2px 0 var(--cream),2px -2px 0 var(--cream),-2px -2px 0 var(--cream),0 3px 0 var(--cream),0 -3px 0 var(--cream),3px 0 0 var(--cream),-3px 0 0 var(--cream),0 5px 5px #2a1b4540;
@@ -58,7 +59,8 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 /* trang luyện */
 .ways{display:flex;flex-wrap:wrap;gap:8px 14px}.way{display:inline-flex;border-radius:99px;border-width:4px;padding:1px;gap:2px;outline-offset:-3px}.way button,.way button:hover{background:none;color:var(--dark);min-height:44px;padding:7px 14px;font-weight:500}.way button:hover{background:#ece1fb}.way button[aria-pressed=true]{background:var(--main);color:#fff;font-weight:700}
 .study{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);gap:20px;align-items:start}.left{position:sticky;top:12px;display:grid;gap:14px}.side{display:grid;gap:14px}#box:empty{display:none}
-.screen{border:5px solid var(--cream);background:#1c1238;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;max-height:34vh;width:100%}.screen iframe,.screen>div{width:100%;height:100%;border:0;display:block}.screen .err{padding:22px;color:#fff;display:grid;gap:10px;align-content:start}
+/* không bo góc phần video: bo góc bắt trình duyệt ghép lại hình ở mỗi khung hình */
+.screen{border:5px solid var(--cream);background:#1c1238;border-radius:6px;aspect-ratio:16/9;max-height:34vh;width:100%}.screen iframe,.screen>div{width:100%;height:100%;border:0;display:block}.screen .err{padding:22px;color:#fff;display:grid;gap:10px;align-content:start}
 .now{padding:14px 18px 16px}.now::before{content:"";display:block;height:17px;margin:-10px 6px 8px;background-size:26px 17px;background-repeat:round no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 17'%3E%3Ccircle cx='13' cy='12' r='4' fill='%23cbb8e6'/%3E%3Cpath d='M13 12V3' stroke='%23a88645' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M12.300 11V3.500' stroke='%23f0dca8' stroke-width='1.800' stroke-linecap='round'/%3E%3C/svg%3E")}.now>.soft{text-align:center;font-size:15px}.now .t{font-size:clamp(20px,2vw,25px);line-height:1.75;font-weight:600;margin:4px 0 10px;text-align:center}.now .pass{font-size:19px;font-weight:500}.t.soft{font-weight:500}.veil{padding:10px 0}
 .tell{text-align:center;font-weight:600;margin:4px 0 6px}.hint{font-size:15px;margin-bottom:8px}.say{text-align:center;margin:12px 0}
 .vibox{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 14px}.vibox p{flex:1 1 100%;text-align:center;font-size:17px;color:var(--soft)}.vibox p .link{display:inline;padding:0;min-height:0;text-decoration:underline}
@@ -603,10 +605,10 @@ async function fixSay() { const g = seg; if (g.wait) return; if (!g.ear) { halt(
   const h = g.ear, n = i; g.ear = null; g.wait = true; segPaint(); const said = await h.stop(); g.wait = false; if (seg !== g || i !== n) return; g.ran = true; if (said) { const m = matchWords(cur.s[n].t, said); g.fr = { words: m.words, said, ok: m.right >= .85 } } else { g.fr = null; toast(NOEAR[noEar] || NOEAR.quiet) } segPaint() }
 function segNext() { if (seg.step === 4 && seg.f + 1 < seg.fix.length) { halt(); seg.f++; seg.fr = null; seg.ran = false; sel = null; i = seg.fix[seg.f]; segPaint(); return listenLine() }
   if (seg.step === 3 && !(seg.r3?.words && hard(seg.r3).length)) { if (seg.r3?.words) toast('Nothing to fix. On to Blind.'); return stepTo(5) } if (seg.step < 5) return stepTo(seg.step + 1);
-  if (seg.k + 1 >= parts(cur).length) { way = 'all'; try { localStorage.setItem('sn-way', way) } catch {} halt(); i = 0; allOpen(); study(); return scrollTo(0, 0) } halt(); segAt(seg.k + 1); segPaint(); phraseBox(); segShow() }
+  if (seg.k + 1 >= parts(cur).length) { i = 0; ACT.way({ dataset: { w: 'all' } }); return scrollTo(0, 0) } halt(); segAt(seg.k + 1); segPaint(); phraseBox(); segShow() }
 async function segCompare() { if (mode === 'cmp') { halt(); return segPaint() } if (segBusy()) return; halt(); const me = turn, b = await recGet(segKey()); if (!b || me !== turn) return; mode = 'cmp'; segPaint(); const ok = await playLine(seg.a, 1, seg.b); if (me !== turn) return; if (ok) { await playMine(b); if (me !== turn) return } mode = ''; segPaint() }
 /* tô câu đang phát */
-function segMark(t) { if (way !== 'seg' || !cur) return; let n = -1; for (let k = seg.a; k <= seg.b; k++) if (t >= cur.s[k].a - .1) n = k; document.querySelectorAll('.sl').forEach(e => e.classList.toggle('now-on', +e.dataset.n === n && !!mode + !!mr > 0)) }
+function segMark(t) { if (way !== 'seg' || !cur) return; let n = -1; for (let k = seg.a; k <= seg.b; k++) if (t >= cur.s[k].a - .1) n = k; const on = mode || mr ? n : -1; document.querySelectorAll('.sl').forEach(e => { const y = +e.dataset.n === on; if (e.classList.contains('now-on') !== y) e.classList.toggle('now-on', y) }) }
 function segPaint() { const e = $('now'); if (!e || !cur || way !== 'seg') return; ++phase; rows(); const g = seg, s = g.step, l = parts(cur), on = mr || g.ear, hold = segBusy(), r = s === 3 ? g.r3 : s === 5 ? g.r5 : null, n = i, blind = segBlind(), f = document.activeElement?.closest?.('#now') && document.activeElement.dataset.a, last = g.k + 1 >= l.length;
   const words = (k, off, w) => ckWrap(k, lineW(k).map((x, q) => wbtn(k, q, x, w && !w[off + q]?.[1])));
   let off = 0; const all = () => cur.s.slice(g.a, g.b + 1).map((x, q) => { const h = `<span class="sl" data-n="${g.a + q}">${words(g.a + q, off, on ? null : r?.words)}</span>`; off += x.t.split(' ').length; return h }).join(' ');
@@ -639,7 +641,7 @@ function allOpen(r) { all = { r: r || allNext(cur), rate: 1, from: 0, to: -1, re
 const allHid = n => way === 'all' && all.r === 3 && !(all.res && n >= all.res.a && n <= all.res.b);
 const allHint = n => way === 'all' && all.r === 2 && !(all.res && n >= all.res.a && n <= all.res.b);
 const allHard = () => { const l = all.res?.words ? Object.entries(all.res.words).map(([n, w]) => [+n, w.filter(x => !x).length / w.length]).filter(x => x[1] > .3) : []; return l.sort((x, y) => y[1] - x[1]).slice(0, 8).map(x => x[0]) };
-function allMark(t) { let n = i; for (let k = all.from; k < cur.s.length && cur.s[k].a - .15 <= t; k++) n = k; all.to = t >= cur.s[n].b - .35 ? n : n - 1; if (n !== i) { i = n; cur.last = n; rows(); show(); const e = $('allat'); if (e) e.textContent = allAt() } }
+function allMark(t) { let n = i; for (let k = all.from; k < cur.s.length && cur.s[k].a - .15 <= t; k++) n = k; all.to = t >= cur.s[n].b - .35 ? n : n - 1; if (n !== i) { const l = $('list').querySelectorAll('.ln'); l[i]?.removeAttribute('aria-current'); l[n]?.setAttribute('aria-current', 'true'); i = n; cur.last = n; show(); const e = $('allat'); if (e) e.textContent = allAt() } }
 const allAt = () => `Sentence ${i + 1} of ${cur.s.length}`;
 async function allPlay() { if (mode === 'play') { halt(); save(cur); return allPaint() } if (allBusy()) return; if (!player) return toast('The video is still loading.'); halt(); mode = 'play'; all.from = i; const me = turn; allPaint(); await playLine(i, all.rate, cur.s.length - 1); if (me !== turn) return; mode = ''; save(cur); allPaint() }
 async function allSay() {
@@ -655,7 +657,7 @@ async function allSay() {
   m.start(); allPaint(); const me = turn, ok = await playLine(A.from, A.rate, v.s.length - 1); if (me === turn && mr === m) setTimeout(() => mr === m && m.stop(), ok ? 900 : 0) }
 function allGo(n) { if (allBusy()) return toast('Press Stop first.'); const p = mode === 'play'; halt(); i = n; cur.last = n; save(cur); allPaint(); show(); if (p) allPlay() }
 function allRound(r) { if (allBusy()) return toast('Finish this recording first.'); halt(); const x = all.rate; allOpen(r); all.rate = x; i = 0; cur.last = 0; save(cur); allPaint(); show() }
-function allFix() { const l = allHard().sort((x, y) => x - y); if (!l.length) return; way = 'say'; try { localStorage.setItem('sn-way', way) } catch {} halt(); i = l[0]; cur.last = i; save(cur); study(); listenLine() }
+function allFix() { const l = allHard().sort((x, y) => x - y); if (!l.length) return; i = l[0]; cur.last = i; save(cur); ACT.way({ dataset: { w: 'say' } }); listenLine() }      // giữ nguyên trình phát, không dựng lại trang
 function allStep() { const h = allHard(); if (h.length && all.res.score < 80) return allFix(); all.r < 3 ? allRound(all.r + 1) : ACT.home() }
 function allPaint() { const e = $('now'); if (!e || !cur || way !== 'all') return; ++phase; rows(); const A = all, r = A.res, hold = allBusy(), h = r ? allHard() : [], fix = h.length && r.score < 80, best = cur.al[A.r], before = A.r > 1 && cur.al[A.r - 1], cover = o => o.b - o.a + 1 === cur.s.length ? 'full video' : `sentences ${o.a + 1}–${o.b + 1}`, f = document.activeElement?.closest?.('#now') && document.activeElement.dataset.a;
   const tell = [, 'Headphones on. Read and speak with the video.', 'First words only. Say the whole phrase.', 'No text. If you miss a line, catch the next one.'][A.r];
@@ -781,7 +783,8 @@ function stopLine() { clearInterval(watch); watch = 0; const f = ended; ended = 
 function halt() { turn++; mode = ''; stopLine(); try { player?.pauseVideo?.() } catch {} voice?.pause(); voice = null }
 function playLine(n = i, rate = 1, to = n) {                                       // phát đúng một câu; true nếu phát tới hết câu
   if (!player) { toast('The video is still loading.'); return Promise.resolve(false) }
-  const s = { a: cur.s[n].a, b: cur.s[to].b }, p = player; p.setPlaybackRate?.(rate); p.seekTo(s.a, true); p.playVideo(); let seen = false;
+  const s = { a: cur.s[n].a, b: cur.s[to].b }, p = player, at = p.getCurrentTime?.() ?? -9; if (p.rateNow !== rate) { p.setPlaybackRate?.(rate); p.rateNow = rate }
+  if (p.getPlayerState?.() !== 2 || at < s.a - .5 || at > s.a + .15) p.seekTo(s.a, true); p.playVideo(); let seen = false;      // đang dừng đúng chỗ thì chạy tiếp, khỏi nạp lại
   return new Promise(ok => { ended = ok; const t0 = Date.now(); watch = setInterval(() => {
     const t = p.getCurrentTime?.() ?? 0, st = p.getPlayerState?.(); if (st === 1 && t >= s.a - .6 && t < s.b) seen = true; if (seen) way === 'all' ? allMark(t) : segMark(t);
     if (seen && (t >= s.b || st === 0)) { p.pauseVideo(); clearInterval(watch); watch = 0; ended = null; ok(true) }
@@ -964,7 +967,7 @@ function gapHtml(n) { const g = gap(n), ws = cur.s[n].t.split(' '), last = n + 1
    <div class="keys ${g.open ? 'done heard' : ''}" role="group" aria-label="Listen, check, next"><button class="rb" data-a="play">${playFace()}</button><button class="rb mic" data-a="check" ${g.open ? 'disabled' : ''}><i>${icon('check')}</i>Check</button><button class="rb next" data-a="next" ${last ? 'disabled' : ''}><i>${icon('next')}</i>Next</button></div>
    ${g.ok ? `<div class="res" role="status"><b class="n">${g.score}</b><p>${right === g.at.length ? 'All correct.' : `${right} of ${g.at.length} correct.`}</p></div>` : ''}
    <div class="cmp">${g.open ? '' : '<button class="link" data-a="reveal">Show answer</button>'}<button class="link" data-a="regap">New blanks</button></div>` }
-function rows() { document.querySelectorAll('.ln').forEach((x, j) => { const h = hidden(j), e = x.children[1], sc = (way === 'type' ? cur.dc : way === 'gap' ? cur.gp : cur.sc)[j]; (way === 'seg' ? j >= seg.a && j <= seg.b : j === i) ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'); const tx = rowHtml(j); if (e.dataset.h !== tx) { e.innerHTML = e.dataset.h = tx; e.classList.toggle('soft', h && way !== 'gap') } x.querySelector('.tags').innerHTML = sc != null ? `<span title="Best score">${sc}</span>` : way === 'say' && cur.done.includes(j) ? `<i title="Recorded">${icon('check')}</i>` : '' }); listPick() }
+function rows() { document.querySelectorAll('.ln').forEach((x, j) => { const h = hidden(j), e = x.children[1], sc = (way === 'type' ? cur.dc : way === 'gap' ? cur.gp : cur.sc)[j]; (way === 'seg' ? j >= seg.a && j <= seg.b : j === i) ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'); const tx = rowHtml(j); if (e.dataset.h !== tx) { e.innerHTML = e.dataset.h = tx; e.classList.toggle('soft', h && way !== 'gap') } const g = x.children[2], gh = sc != null ? `<span title="Best score">${sc}</span>` : way === 'say' && cur.done.includes(j) ? `<i title="Recorded">${icon('check')}</i>` : ''; if ((g.dataset.h || '') !== gh) g.innerHTML = g.dataset.h = gh }); listPick() }
 function checkTyped() { const d = dict(i); if (!d.text.trim()) return toast('Type what you hear first.'); const m = matchWords(cur.s[i].t, d.text); d.res = { words: m.words, score: Math.round(100 * Math.max(0, m.right - m.extra * .03)), extra: m.extra }; if (!d.open) { cur.dc[i] = Math.max(cur.dc[i] || 0, d.res.score); save(cur) } d.open = true; paint() }
 function dictHtml(n) { const d = dict(n), s = cur.s[n], r = d.res, miss = r ? r.words.filter(w => !w[1]).length : 0, last = n + 1 >= cur.s.length;
   return `<p class="soft">Sentence ${n + 1} of ${cur.s.length}</p>${d.open ? sentence(n, r) : `<p class="t soft" lang="en">${d.hint ? s.t.split(' ').map(w => esc(w.replace(/([\p{L}\p{N}])([\p{L}\p{N}'’]*)/gu, (m, a, z) => a + '_'.repeat(z.length)))).join(' ') : `${s.t.split(' ').length} words`}</p>${viBox(n)}`}
@@ -1014,9 +1017,10 @@ document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id !
 render();
 
 /* ---------- bản mới: GitHub cho trình duyệt giữ trang cũ tới 10 phút, nên trang tự hỏi số bản ---------- */
-const BUILD = '4e9eaef8'; let asked = 0;
+const BUILD = 'b34ded39'; let asked = 0;
 async function fresh() { if (Date.now() - asked < 20000 || !location.protocol.startsWith('http')) return; asked = Date.now(); let v; try { const r = await fetch('version.txt?t=' + asked, { cache: 'no-store' }); v = r.ok ? (await r.text()).trim() : '' } catch { return }
   if (!/^[0-9a-f]{8}$/.test(v) || v === BUILD) return; const go = () => location.replace(location.pathname + '?v=' + v); if (!cur && !view && !draft.link && !draft.text && !location.search.includes(v)) return go(); toast('A new version is ready.', 'Update', go) }
+(window.requestIdleCallback || setTimeout)(() => loadYT().catch(() => {}));                    // nạp sẵn trình phát ngay ở trang chủ
 fresh(); setInterval(fresh, 120000); document.addEventListener('visibilitychange', () => document.hidden || fresh());
 </script>
 </body></html>

@@ -8,7 +8,7 @@ function allOpen(r) { all = { r: r || allNext(cur), rate: 1, from: 0, to: -1, re
 const allHid = n => way === 'all' && all.r === 3 && !(all.res && n >= all.res.a && n <= all.res.b);
 const allHint = n => way === 'all' && all.r === 2 && !(all.res && n >= all.res.a && n <= all.res.b);
 const allHard = () => { const l = all.res?.words ? Object.entries(all.res.words).map(([n, w]) => [+n, w.filter(x => !x).length / w.length]).filter(x => x[1] > .3) : []; return l.sort((x, y) => y[1] - x[1]).slice(0, 8).map(x => x[0]) };
-function allMark(t) { let n = i; for (let k = all.from; k < cur.s.length && cur.s[k].a - .15 <= t; k++) n = k; all.to = t >= cur.s[n].b - .35 ? n : n - 1; if (n !== i) { i = n; cur.last = n; rows(); show(); const e = $('allat'); if (e) e.textContent = allAt() } }
+function allMark(t) { let n = i; for (let k = all.from; k < cur.s.length && cur.s[k].a - .15 <= t; k++) n = k; all.to = t >= cur.s[n].b - .35 ? n : n - 1; if (n !== i) { const l = $('list').querySelectorAll('.ln'); l[i]?.removeAttribute('aria-current'); l[n]?.setAttribute('aria-current', 'true'); i = n; cur.last = n; show(); const e = $('allat'); if (e) e.textContent = allAt() } }
 const allAt = () => `Sentence ${i + 1} of ${cur.s.length}`;
 async function allPlay() { if (mode === 'play') { halt(); save(cur); return allPaint() } if (allBusy()) return; if (!player) return toast('The video is still loading.'); halt(); mode = 'play'; all.from = i; const me = turn; allPaint(); await playLine(i, all.rate, cur.s.length - 1); if (me !== turn) return; mode = ''; save(cur); allPaint() }
 async function allSay() {
@@ -24,7 +24,7 @@ async function allSay() {
   m.start(); allPaint(); const me = turn, ok = await playLine(A.from, A.rate, v.s.length - 1); if (me === turn && mr === m) setTimeout(() => mr === m && m.stop(), ok ? 900 : 0) }
 function allGo(n) { if (allBusy()) return toast('Press Stop first.'); const p = mode === 'play'; halt(); i = n; cur.last = n; save(cur); allPaint(); show(); if (p) allPlay() }
 function allRound(r) { if (allBusy()) return toast('Finish this recording first.'); halt(); const x = all.rate; allOpen(r); all.rate = x; i = 0; cur.last = 0; save(cur); allPaint(); show() }
-function allFix() { const l = allHard().sort((x, y) => x - y); if (!l.length) return; way = 'say'; try { localStorage.setItem('sn-way', way) } catch {} halt(); i = l[0]; cur.last = i; save(cur); study(); listenLine() }
+function allFix() { const l = allHard().sort((x, y) => x - y); if (!l.length) return; i = l[0]; cur.last = i; save(cur); ACT.way({ dataset: { w: 'say' } }); listenLine() }      // giữ nguyên trình phát, không dựng lại trang
 function allStep() { const h = allHard(); if (h.length && all.res.score < 80) return allFix(); all.r < 3 ? allRound(all.r + 1) : ACT.home() }
 function allPaint() { const e = $('now'); if (!e || !cur || way !== 'all') return; ++phase; rows(); const A = all, r = A.res, hold = allBusy(), h = r ? allHard() : [], fix = h.length && r.score < 80, best = cur.al[A.r], before = A.r > 1 && cur.al[A.r - 1], cover = o => o.b - o.a + 1 === cur.s.length ? 'full video' : `sentences ${o.a + 1}–${o.b + 1}`, f = document.activeElement?.closest?.('#now') && document.activeElement.dataset.a;
   const tell = [, 'Headphones on. Read and speak with the video.', 'First words only. Say the whole phrase.', 'No text. If you miss a line, catch the next one.'][A.r];
