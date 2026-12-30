@@ -19,3 +19,7 @@ Trình tự dựa trên Kadota & Tamai (2004), Shiki và cộng sự (2010, kho�
 ## Dịch và ghi chú
 
 Khi người dùng chọn chữ, phần chữ đó và câu chứa nó được gửi tới MyMemory để dịch; từ khó được tra ở dictionaryapi.dev. Khi MyMemory hết lượt trong ngày, trang dùng bộ dịch có sẵn của Chrome nếu có. Ghi chú chỉ lưu trong trình duyệt. `tests/notes.js` kiểm tra phần này với máy chủ dịch giả.
+
+## Cả video và gạch nối cụm
+
+Cách luyện "Cả video" cho nói song song từ đầu tới cuối qua ba vòng: đủ chữ, còn chữ đầu mỗi cụm, che hết chữ. `src/chunks.js` chia câu thành cụm bằng quy tắc nên đôi khi chia lệch. `tests/whole.js` kiểm tra phần này.
